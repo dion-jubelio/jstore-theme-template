@@ -1,0 +1,11 @@
+{
+  "name": "jstore-theme-template",
+  "private": true,
+  "scripts": {
+    "dev:local": "jstore theme dev --path ./theme --local",
+    "check": "jstore theme check --path ./theme",
+    "test": "jstore theme test --path ./theme",
+    "validate": "npm run check && npm run test",
+    "push:draft": "jstore theme push --path ./theme --unpublished"
+  }
+}
