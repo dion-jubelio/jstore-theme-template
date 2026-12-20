@@ -7,3 +7,30 @@ Template repositori standar untuk pengembangan tema **Jubelio Store (Liquid OS 2
 2. Clone repositori ke lokal, lalu inisialisasi starter theme Jubelio di subfolder `./theme`:
    ```bash
    jstore theme init theme
+   ```
+3. Lengkapi bagian **0. Konfigurasi Proyek** di [AGENTS.md](./AGENTS.md) (nama tema, kategori toko, starter theme, direktori tema, branch integrasi utama, dan kebijakan auto-push draft).
+4. Jalankan local preview dan validasi menggunakan skrip di `package.json`:
+   ```bash
+   npm run dev:local   # Local preview di http://127.0.0.1:4321
+   npm run validate    # Menjalankan jstore theme check & test
+   ```
+
+## Skrip Tersedia
+| Skrip | Perintah | Fungsi |
+| :--- | :--- | :--- |
+| `npm run dev:local` | `jstore theme dev --path ./theme --local` | Menjalankan server local preview |
+| `npm run check` | `jstore theme check --path ./theme` | Memvalidasi tema dengan CLI check |
+| `npm run test` | `jstore theme test --path ./theme` | Menjalankan test tema |
+| `npm run validate` | `npm run check && npm run test` | Menjalankan check dan test sekaligus |
+| `npm run push:draft` | `jstore theme push --path ./theme --unpublished` | Mengunggah draft tema (khusus **Sentinel** setelah **PASS**) |
+
+## Struktur Repositori
+- `AGENTS.md` — Kontrak kerja global, matriks hak akses folder, alur handoff 3 bot (**Atelier → Forge → Sentinel**), dan batas revisi PR.
+- `CLAUDE.md` — Pengarah aturan proyek ke `AGENTS.md`.
+- `_prototypes/` — Tempat prototipe desain interaktif dan `handoff.md` dari **Atelier** (di luar direktori unggahan tema).
+- `.github/PULL_REQUEST_TEMPLATE.md` — Template PR standar untuk audit **Sentinel**.
+- `package.json` — Shortcut skrip `jstore` CLI.
+- `theme/` — Direktori tema Liquid OS 2.0 *(dibuat saat menjalankan `jstore theme init theme`)*.
+
+> **Catatan keamanan:** Bot tidak diperbolehkan menjalankan `jstore theme publish` atau melakukan push langsung ke branch produksi. Aktivasi ke live storefront selalu dilakukan manual oleh owner.
+
