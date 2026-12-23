@@ -13,39 +13,21 @@ Dokumen ini adalah kontrak kerja global bagi seluruh bot Orca (**Atelier**, **Fo
 ---
 
 ## 1. Matriks Peran & Hak Akses Folder
-Setiap bot wajib mematuhi batas kepemilikan direktori berikut:
-
-| Direktori / File | Atelier (Bot 1 — Designer) | Forge (Bot 2 — Implementer) | Sentinel (Bot 3 — QA Gatekeeper) |
-| :--- | :---: | :---: | :---: |
-| `./_prototypes/**` | **Read / Write** | Read-only | Read-only |
-| `<theme-dir>/**` (`layout/`, `sections/`, `snippets/`, `templates/`, `config/`, `locales/`, `assets/`, `jstore-theme.json`) | **Dilarang sentuh** | **Read / Write** | **Read-only** |
-| `./docs/**` (jika ada brief/brand guidelines) | Read-only | Read-only | Read-only |
-| `AGENTS.md` & `.github/**` | Read-only | Read-only | Read-only |
-
-Aturan folder:
-- Jika `<theme-dir>` berada di subfolder (disarankan `./theme`), folder `./_prototypes/` otomatis aman di luar target unggahan `jstore theme push`. Jika `<theme-dir>` berada di root (`.`), pastikan `./_prototypes/` dikecualikan dari unggahan tema.
-- Dilarang menghapus isi `./_prototypes/<slug>/` sebelum tahap implementasi dan QA dinyatakan **PASS** oleh Sentinel.
+| Direktori / File | Scout (Bot 0 — Researcher) | Atelier (Bot 1 — Designer) | Forge (Bot 2 — Implementer) | Sentinel (Bot 3 — QA Gatekeeper) |
+| :--- | :---: | :---: | :---: | :---: |
+| `./docs/**` (`BRIEF.md`, `REFERENCES.md`) | **Read / Write** | Read-only | Read-only | Read-only |
+| `./README.md` | **Read / Write** | Read-only | Read-only | Read-only |
+| `./_prototypes/**` | **Dilarang sentuh** | **Read / Write** | Read-only | Read-only |
+| `<theme-dir>/**` (Liquid, Schema, Assets, Locales, Config) | **Dilarang sentuh** | **Dilarang sentuh** | **Read / Write** | **Read-only** |
+| `AGENTS.md`, `CLAUDE.md`, `.github/**` | Read-only | Read-only | Read-only | Read-only |
 
 ---
 
-## 2. Alur Kerja End-to-End (Handoff & Anti-Loop)
-1. **Desain — Atelier (Bot 1):**
-   - Rancang prototipe visual interaktif di plugin Open Artifacts dan tunggu persetujuan eksplisit dari owner.
-   - Setelah disetujui, ekspor `./_prototypes/<slug>/index.html` (beranotasi `data-section`, `data-setting`, `data-type`, `data-block`, `data-i18n`, CSS variables terisolasi) dan `./_prototypes/<slug>/handoff.md` via skill `jubelio-store-design-handoff`.
-2. **Implementasi — Forge (Bot 2):**
-   - Buat branch fitur (`feat/<slug>` atau `fix/<slug>`) dari branch integrasi utama.
-   - Konversi `./_prototypes/<slug>/` ke `<theme-dir>/` (Liquid OS 2.0, `{% schema %}` lengkap dengan `presets` & `blocks`, `locales/*.json`, tanpa hardcode dan tanpa sisa `PREVIEW MOCK DATA`).
-   - Pastikan `jstore theme check`, `jstore theme test`, dan local preview `http://127.0.0.1:4321` bersih sebelum membuka Pull Request menggunakan `.github/PULL_REQUEST_TEMPLATE.md`.
-3. **Audit & Gatekeeping — Sentinel (Bot 3):**
-   - Lakukan audit read-only dengan urutan *fail-fast*:
-     1. **Tahap 1 (CLI & Scope):** Cek Git diff + `jstore theme check` + `jstore theme test`.
-     2. **Tahap 2 (Builder & Schema):** Cocokkan implementasi terhadap `handoff.md`, pastikan zero-hardcode, `presets`, `blocks`, dan `locales/*.json` valid.
-     3. **Tahap 3 (Visual, Keamanan & Performa):** Bandingkan render `http://127.0.0.1:4321` di Mobile (`375px`) & Desktop (`1280px`) terhadap `./_prototypes/<slug>/index.html`, cek 0 console error, isolasi CSS/JS, anti-XSS, dan `image_url`.
-4. **Batas Putaran Revisi (Anti-Loop):**
-   - Jika Sentinel memberi verdict **REQUEST CHANGES**, Forge memperbaiki hanya poin Blocker pada branch PR yang sama lalu meminta review ulang.
-   - Maksimal **2 putaran revisi otomatis** per PR. Jika putaran ke-2 masih menyisakan Blocker, Sentinel wajib memberi verdict **ESCALATE** dan berhenti untuk keputusan owner (*Needs you*).
-5. **Jalur Pintas (Perubahan Kecil):**
-   - Untuk perbaikan bug minor atau penambahan setting ringan tanpa perubahan layout besar, owner dapat langsung menugaskan Forge → PR → audit Sentinel tanpa melewati Atelier.
+## 2. Alur Kerja End-to-End (4 Bot)
+0. **Riset & Brief — Scout (Bot 0):** Riset 3–5 referensi toko (Shopify & non-Shopify) sesuai kategori → susun `docs/BRIEF.md` (plus `docs/REFERENCES.md` jika perlu) & perbarui `README.md` → tunggu persetujuan owner sebelum masuk ke Atelier.
+1. **Desain — Atelier (Bot 1):** Baca `docs/BRIEF.md` hasil Scout → rancang prototipe di Open Artifacts → tunggu approval owner → ekspor `./_prototypes/<slug>/index.html` & `handoff.md`.
+2. **Implementasi — Forge (Bot 2):** Buat branch fitur → konversi `./_prototypes/<slug>/` ke `<theme-dir>/` (Liquid OS 2.0 + Theme Builder) → lulus `jstore theme check`, `test`, & local preview → buka PR.
+3. **Audit & Gatekeeping — Sentinel (Bot 3):** Audit read-only 3 tahap (*fail-fast*, maks 2 putaran revisi) → verdict **PASS** / **REQUEST CHANGES** / **ESCALATE** → opsional `jstore theme push --unpublished` setelah PASS.
 
 ---
 
