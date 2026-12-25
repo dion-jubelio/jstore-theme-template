@@ -1,1 +1,1 @@
-Baca dan patuhi seluruh aturan proyek, matriks hak akses folder, serta alur handoff 3 bot di @AGENTS.md.
+Baca dan patuhi seluruh aturan proyek, matriks hak akses folder, serta alur handoff 4 bot di @AGENTS.md.
