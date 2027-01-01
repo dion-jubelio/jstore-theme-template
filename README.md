@@ -34,4 +34,4 @@ Template repositori standar untuk pengembangan tema **Jubelio Store (Liquid OS 2
 - `package.json` — Shortcut skrip `jstore` CLI.
 - `theme/` — Direktori tema Liquid OS 2.0 *(dibuat saat menjalankan `jstore theme init theme`)*.
 
-> **Catatan keamanan:** Bot tidak diperbolehkan menjalankan `jstore theme publish` atau melakukan push langsung ke branch produksi. Aktivasi ke live storefront selalu dilakukan manual oleh owner.
+> **Catatan keamanan:** Agent tidak diperbolehkan menjalankan `jstore theme publish` atau melakukan push langsung ke branch produksi. Aktivasi ke live storefront selalu dilakukan manual oleh owner.
