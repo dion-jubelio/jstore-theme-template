@@ -14,6 +14,7 @@ Perbarui setelah setiap halaman. PR tetap **draft** sampai semua baris berstatus
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | Global | - | | | | | 0 | Belum |
 | Beranda | `templates/index.json` | | | | | 0 | Belum |
+| Halaman platform | - (`assets/platform.css`) | - | | | | 0 | Belum |
 
 **Error bawaan starter theme** *(hasil check/test sebelum ada perubahan)*: `...`
 
@@ -28,6 +29,7 @@ Perbarui setelah setiap halaman. PR tetap **draft** sampai semua baris berstatus
 - [ ] `locales/*.json`
 - [ ] `templates/*.json` / `sections/*-group.json`
 - [ ] `config/settings_schema.json`
+- [ ] `assets/platform.css` *(checkout, akun, sign in)*
 
 **Daftar file spesifik:**
 - `...`
@@ -51,6 +53,8 @@ Perbarui setelah setiap halaman. PR tetap **draft** sampai semua baris berstatus
 - [ ] Tidak ada file sementara / prototipe yang masuk ke dalam `<theme-dir>`
 - [ ] `jstore theme check --path <theme-dir>` lulus, atau hanya menyisakan error bawaan yang dicatat di atas
 - [ ] `jstore theme test --path <theme-dir>` lulus, atau hanya menyisakan error bawaan yang dicatat di atas
+- [ ] Promo, voucher, free gift, stok per lokasi, dan checkout diuji di toko asli (atau ditulis `BELUM DIUJI`)
+- [ ] Versi di `jstore-theme.json` dan `theme_info` dinaikkan bersamaan
 - [ ] Diuji pada `http://127.0.0.1:4321` di viewport Mobile (`375px`), Tablet (`768px`), dan Desktop (`1280px`)
 - [ ] Tidak ada sisa `PREVIEW MOCK DATA`, teks/warna konten yang di-hardcode, atau console error
 - [ ] Setiap section sudah terpasang di `templates/*.json` atau `sections/*-group.json`
