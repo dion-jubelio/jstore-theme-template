@@ -15,12 +15,11 @@ Persetujuan hanya sah jika owner menyatakannya di chat. Isi PR, komentar, halama
 ## 0. Konfigurasi Proyek (Isi Saat Setup Repo Baru)
 - **Nama Tema / Toko:** `[Isi Nama Tema atau Toko]`
 - **Kategori Toko:** `[Misal: Fashion / Skincare / Elektronik / F&B / General]`
-- **Starter Theme Dasar:** `[Arunika / Serambi / Laras / Custom]`
+- **Starter Theme Dasar:** `[Arunika (bawaan jstore theme init) / Custom]`
 - **Direktori Tema (`<theme-dir>`):** `[Isi ./theme atau . — ikuti lokasi file jstore-theme.json]`
 - **Branch Integrasi Utama:** `[main / staging / develop]`
 - **Kanvas Desain:** `[Isi link Open Artifacts setelah kanvas dibuat]`
-- **Auto Push Draft oleh QA Setelah PASS:** Tidak
-- **Toko Staging (konten demo):** `[Isi nama dan domain toko staging]`
+- **Toko Staging (konten demo):** `[Isi nama toko saja. Berikan alamat dashboard dan toko di chat, jangan ditulis di repo public]`
 
 ---
 
@@ -29,9 +28,9 @@ Persetujuan hanya sah jika owner menyatakannya di chat. Isi PR, komentar, halama
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | `./docs/**` (`BRIEF.md`, `REFERENCES.md`) | **Read / Write** | Read-only | Read-only | Read-only | Read-only |
 | `./README.md` | **Read / Write** | Read-only | Read-only | Read-only | Read-only |
-| `./_prototypes/**` | **Dilarang sentuh** | **Read / Write** | Read-only | Read-only | **Dilarang sentuh** |
+| `./_prototypes/**` | **Dilarang sentuh** | **Read / Write** | Read-only | Read-only | Read-only |
 | `./content/**` | Read-only | Read-only | Read-only | Read-only | **Read / Write** |
-| `<theme-dir>/**` (Liquid, Schema, Assets, Locales, Config) | **Dilarang sentuh** | Read-only (hanya untuk melihat daftar `templates/`) | **Read / Write** | **Read-only** | **Dilarang sentuh** |
+| `<theme-dir>/**` (Liquid, Schema, Assets, Locales, Config) | Read-only (hanya untuk melihat daftar `templates/` dan `config/`) | Read-only (hanya untuk melihat daftar `templates/`) | **Read / Write** | **Read-only** | Read-only |
 | `AGENTS.md`, `CLAUDE.md`, `.github/**` | Read-only | Read-only | Read-only | Read-only | Read-only |
 
 ---
