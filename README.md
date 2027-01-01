@@ -2,9 +2,16 @@
 
 Template repositori standar untuk pengembangan tema **Jubelio Store (Liquid OS 2.0)** menggunakan skill `jstore-theme-*`: **research → design → build → qa**, plus **content** untuk toko demo (detail di [AGENTS.md](./AGENTS.md)).
 
+## Pasang Skill
+Sekali per komputer. Butuh Node.js dan Git:
+```bash
+npx skills add dion-jubelio/jstore-theme-skills
+```
+Pilih semua skill, lalu lokasi **Global**. Cara update dan opsi lain ada di [jstore-theme-skills](https://github.com/dion-jubelio/jstore-theme-skills).
+
 ## Cara Pakai untuk Tema Baru
 1. Klik **Use this template** di GitHub dan buat repositori baru (contoh nama: `jstore-theme-<nama-tema>`).
-2. Clone repositori ke lokal, lalu inisialisasi starter theme Jubelio di subfolder `./theme`:
+2. Clone repositori ke lokal, lalu unduh starter theme Arunika ke subfolder `./theme`:
    ```bash
    jstore theme init theme
    ```
