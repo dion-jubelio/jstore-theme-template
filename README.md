@@ -8,7 +8,7 @@ Template repositori standar untuk pengembangan tema **Jubelio Store (Liquid OS 2
    ```bash
    jstore theme init theme
    ```
-3. Lengkapi bagian **0. Konfigurasi Proyek** di [AGENTS.md](./AGENTS.md) (nama tema, kategori toko, starter theme, direktori tema, dan branch integrasi utama). Biarkan `docs/BRIEF.md` berstatus `BELUM DIISI`; Scout yang mengisinya.
+3. Lengkapi bagian **0. Konfigurasi Proyek** di [AGENTS.md](./AGENTS.md) (nama tema, kategori toko, starter theme, direktori tema, dan branch integrasi utama). Biarkan `docs/BRIEF.md` berstatus `BELUM DIISI`; tahap Riset yang mengisinya.
 4. Jalankan local preview dan validasi menggunakan skrip di `package.json`:
    ```bash
    npm run dev:local   # Local preview di http://127.0.0.1:4321
@@ -27,9 +27,9 @@ Template repositori standar untuk pengembangan tema **Jubelio Store (Liquid OS 2
 ## Struktur Repositori
 - `AGENTS.md` — Kontrak kerja global, matriks hak akses folder, alur handoff antar tahap, dan batas revisi PR.
 - `CLAUDE.md` — Pengarah aturan proyek ke `AGENTS.md`.
-- `docs/BRIEF.md` — Arah visual dan data brand dari **Scout**, acuan utama **Atelier**.
-- `_prototypes/` — Hasil ekspor kanvas yang sudah disetujui dari **Atelier**: `INDEX.md`, `global/`, dan satu folder per halaman (di luar direktori unggahan tema).
-- `.github/PULL_REQUEST_TEMPLATE.md` — Template PR standar untuk audit **Sentinel**.
+- `docs/BRIEF.md` — Arah visual dan data brand dari tahap Riset, acuan utama tahap Desain.
+- `_prototypes/` — Hasil ekspor kanvas yang sudah disetujui dari tahap Desain: `INDEX.md`, `global/`, dan satu folder per halaman (di luar direktori unggahan tema).
+- `.github/PULL_REQUEST_TEMPLATE.md` — Template PR standar untuk audit QA.
 - `content/` — Konten toko demo dari `jstore-theme-content` *(dibuat saat tahap itu)*.
 - `package.json` — Shortcut skrip `jstore` CLI.
 - `theme/` — Direktori tema Liquid OS 2.0 *(dibuat saat menjalankan `jstore theme init theme`)*.

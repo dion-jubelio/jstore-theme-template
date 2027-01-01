@@ -1,8 +1,8 @@
 ## Ringkasan Perubahan
-- **Jenis Tugas:** `[ ] Satu Toko Penuh` | `[ ] Section Baru (dari Atelier)` | `[ ] Modifikasi / Bugfix (Jalur Pintas)`
+- **Jenis Tugas:** `[ ] Satu Toko Penuh` | `[ ] Section Baru (dari Desain)` | `[ ] Modifikasi / Bugfix (Jalur Pintas)`
 - **Slug / Nama Fitur:** `<kebab-case-name>`
 - **Direktori Tema (`<theme-dir>`):** `<misal: ./theme atau .>`
-- **Acuan Desain Atelier:** `./_prototypes/INDEX.md` *(satu toko)* atau `./_prototypes/<slug>/handoff.md` *(tulis `N/A` jika jalur pintas)*
+- **Acuan Desain:** `./_prototypes/INDEX.md` *(satu toko)* atau `./_prototypes/<slug>/handoff.md` *(tulis `N/A` jika jalur pintas)*
 - **Putaran Revisi:** `0` *(audit awal = 0, maksimal 2; untuk satu toko, isi per halaman di tabel)*
 
 ---
@@ -48,7 +48,7 @@ Perbarui setelah setiap halaman. PR tetap **draft** sampai semua baris berstatus
 
 ---
 
-## Checklist Mandiri Forge (Wajib Terpenuhi Sebelum Audit Sentinel)
+## Checklist Mandiri Implementasi (Wajib Terpenuhi Sebelum Audit QA)
 - [ ] Tidak mengubah atau menghapus file apa pun di `./_prototypes/`
 - [ ] Tidak ada file sementara / prototipe yang masuk ke dalam `<theme-dir>`
 - [ ] `jstore theme check --path <theme-dir>` lulus, atau hanya menyisakan error bawaan yang dicatat di atas
@@ -65,7 +65,7 @@ Perbarui setelah setiap halaman. PR tetap **draft** sampai semua baris berstatus
 ---
 
 ## Permintaan Audit QA
-<!-- Ditindaklanjuti oleh Sentinel (Bot 3) setelah PR siap review -->
-- [ ] PR sudah ditandai siap review dan server preview Forge (port 4321) sudah dimatikan
+<!-- Ditindaklanjuti oleh `jstore-theme-qa` setelah PR siap review -->
+- [ ] PR sudah ditandai siap review dan server preview implementasi (port 4321) sudah dimatikan
 
-Sentinel mengaudit CLI & Scope → Builder & Schema → Visual, Security & Perf. PR yang masih draft tidak diaudit.
+QA mengaudit CLI & Scope → Builder & Schema → Visual, Security & Perf. PR yang masih draft tidak diaudit.
