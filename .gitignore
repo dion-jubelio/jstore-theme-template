@@ -12,7 +12,7 @@
 dist/
 build/
 
-# --- QA, Bot & Temporary Files ---
+# --- QA & Temporary Files ---
 _qa-screenshots/
 _tmp/
 tmp/
